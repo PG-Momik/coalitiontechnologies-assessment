@@ -5,15 +5,14 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Interfaces\ProjectRepositoryInterface;
-use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class ProjectController extends Controller
 {
     public function __construct(
         protected ProjectRepositoryInterface $projectRepository
-    ) {
-    }
+    ) {}
 
     // Maybe we don't need index if it's just for the dropdown in Task view.
     // But let's allow creating projects.

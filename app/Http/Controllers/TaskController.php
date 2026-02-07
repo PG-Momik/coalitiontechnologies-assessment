@@ -6,11 +6,11 @@ namespace App\Http\Controllers;
 
 use App\Interfaces\ProjectRepositoryInterface;
 use App\Interfaces\TaskRepositoryInterface;
-use App\Services\TaskService;
 use App\Models\Task;
-use Illuminate\Http\Request;
+use App\Services\TaskService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class TaskController extends Controller
@@ -19,8 +19,7 @@ class TaskController extends Controller
         protected TaskRepositoryInterface $taskRepository,
         protected ProjectRepositoryInterface $projectRepository,
         protected TaskService $taskService
-    ) {
-    }
+    ) {}
 
     public function index(Request $request): View
     {
@@ -66,6 +65,7 @@ class TaskController extends Controller
     public function destroy(Task $task): RedirectResponse
     {
         $this->taskRepository->delete($task);
+
         return redirect()->back()->with('success', 'Task deleted successfully.');
     }
 

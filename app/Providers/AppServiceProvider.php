@@ -3,8 +3,8 @@
 namespace App\Providers;
 
 use App\Interfaces\ProjectRepositoryInterface;
-use App\Repositories\ProjectRepository;
 use App\Interfaces\TaskRepositoryInterface;
+use App\Repositories\ProjectRepository;
 use App\Repositories\TaskRepository;
 use Illuminate\Support\ServiceProvider;
 

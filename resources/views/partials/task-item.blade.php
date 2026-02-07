@@ -33,8 +33,8 @@
             </p>
             <div class="flex items-center gap-space-3 mt-space-1">
                 @if($task->priority)
-                    <span
-                        class="text-[10px] uppercase font-bold text-neutral-500 bg-neutral-100 px-1.5 py-0.5 rounded">P{{ $task->priority }}</span>
+                    <span class="text-[10px] uppercase font-bold text-neutral-500 bg-neutral-100 px-1.5 py-0.5 rounded"
+                        title="Priority Level">{{ 'Priority ' . $task->priority }}</span>
                 @endif
                 <span class="text-[10px] text-secondary font-mono">{{ $task->created_at->diffForHumans() }}</span>
             </div>
@@ -54,7 +54,7 @@
                 <!-- Subtask Modal -->
                 <template x-teleport="body">
                     <div x-show="open" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center p-4">
-                        <div x-show="open" x-transition.opacity class="fixed inset-0 bg-neutral-900/90 backdrop-blur-sm"
+                        <div x-show="open" x-transition.opacity class="fixed inset-0 bg-neutral-900/50 backdrop-blur-sm"
                             @click="open = false"></div>
                         <div x-show="open" x-transition.scale
                             class="relative bg-surface rounded-surface border border-neutral-700/50 shadow-2xl shadow-black/50 w-full max-w-md p-6 z-10">
@@ -97,7 +97,7 @@
                 </button>
                 <template x-teleport="body">
                     <div x-show="open" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center p-4">
-                        <div x-show="open" x-transition.opacity class="fixed inset-0 bg-neutral-900/90 backdrop-blur-sm"
+                        <div x-show="open" x-transition.opacity class="fixed inset-0 bg-neutral-900/50 backdrop-blur-sm"
                             @click="open = false"></div>
                         <div x-show="open" x-transition.scale
                             class="relative bg-surface rounded-surface border border-neutral-700/50 shadow-2xl shadow-black/50 w-full max-w-md p-6 z-10">

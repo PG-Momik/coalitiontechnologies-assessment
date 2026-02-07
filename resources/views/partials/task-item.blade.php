@@ -154,6 +154,10 @@
                                             </label>
                                         @endforeach
                                     </div>
+                                    <div class="flex justify-between px-1 mt-2 text-[10px] uppercase tracking-wider font-bold text-secondary font-mono">
+                                        <span>High</span>
+                                        <span>Low</span>
+                                    </div>
                                 </div>
 
                                 <div class="flex justify-end gap-3">

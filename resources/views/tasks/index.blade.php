@@ -133,6 +133,10 @@
                                                         </label>
                                                     @endforeach
                                                 </div>
+                                                <div class="flex justify-between px-1 mt-space-2 text-[10px] uppercase tracking-wider font-bold text-secondary font-mono">
+                                                    <span>High</span>
+                                                    <span>Low</span>
+                                                </div>
                                             </div>
                                             <div class="flex justify-end gap-space-3">
                                                 <button type="button" @click="open = false" class="bg-transparent text-secondary hover:text-primary px-space-4 py-space-2 rounded-element font-body text-sm transition-colors duration-fast cursor-pointer">CANCEL</button>

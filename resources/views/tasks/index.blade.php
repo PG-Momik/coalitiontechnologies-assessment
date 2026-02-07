@@ -7,26 +7,44 @@
                 class="bg-surface rounded-surface p-space-6 border-2 border-dashed border-neutral-200 shadow-2 hover:shadow-3 transition-shadow duration-normal">
                 <h3 class="font-display text-sm text-secondary uppercase tracking-widest mb-space-4">Projects</h3>
 
-                <form method="GET" action="{{ route('tasks.index') }}" id="project-filter-form" class="mb-space-6">
-                    <select name="project_id" onchange="this.form.submit()"
-                        class="w-full bg-element text-primary border border-neutral-200 rounded-element px-space-4 py-space-3 font-body focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition-all duration-fast shadow-1 hover:shadow-hover">
-                        <option value="">// ALL PROJECTS</option>
+                <!-- Project Selection - Custom Dropdown -->
+                <div x-data="{ 
+                        open: false, 
+                        selected: '{{ $selectedProject ? $selectedProject->name : '// ALL PROJECTS' }}' 
+                    }" class="relative mb-space-6">
+                    <button @click="open = !open" @click.away="open = false"
+                        class="w-full flex items-center justify-between bg-element text-primary border border-neutral-200 rounded-element px-space-4 py-space-3 font-body focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent transition-all duration-fast shadow-1 hover:shadow-hover cursor-pointer">
+                        <span x-text="selected.toUpperCase()"></span>
+                        <svg class="w-4 h-4 text-secondary transition-transform duration-fast"
+                            :class="{'rotate-180': open}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7">
+                            </path>
+                        </svg>
+                    </button>
+
+                    <div x-show="open" x-cloak x-transition.opacity.duration.fast
+                        class="absolute z-50 mt-space-2 w-full bg-surface rounded-element border border-neutral-200 shadow-3 overflow-hidden max-h-60 overflow-y-auto">
+                        <a href="{{ route('tasks.index') }}"
+                            class="block px-space-4 py-space-3 text-sm text-secondary hover:bg-element hover:text-primary transition-colors cursor-pointer border-b border-neutral-200">
+                            // ALL PROJECTS
+                        </a>
                         @foreach($projects as $project)
-                            <option value="{{ $project->id }}" {{ request('project_id') == $project->id ? 'selected' : '' }}>
+                            <a href="{{ route('tasks.index', ['project_id' => $project->id]) }}"
+                                class="block px-space-4 py-space-3 text-sm text-secondary hover:bg-element hover:text-primary transition-colors cursor-pointer {{ request('project_id') == $project->id ? 'bg-element/50 text-accent font-bold' : '' }}">
                                 {{ strtoupper($project->name) }}
-                            </option>
+                            </a>
                         @endforeach
-                    </select>
-                </form>
+                    </div>
+                </div>
 
                 <div x-data="{ open: false }">
                     <button @click="open = true"
-                        class="w-full bg-transparent text-accent border border-accent/30 hover:bg-accent/10 px-space-4 py-space-3 rounded-element font-body font-bold text-sm transition-all duration-fast flex items-center justify-center gap-space-2 uppercase tracking-wide">
+                        class="w-full bg-transparent text-accent border border-accent/30 hover:bg-accent/10 px-space-4 py-space-3 rounded-element font-body font-bold text-sm transition-all duration-fast flex items-center justify-center gap-space-2 uppercase tracking-wide cursor-pointer whitespace-nowrap shadow-sm hover:shadow-md">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4">
                             </path>
                         </svg>
-                        Initialize Project
+                        <span>Initialize Project</span>
                     </button>
 
                     <!-- Project Modal -->

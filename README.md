@@ -10,15 +10,14 @@ A robust, modern task management application built with **Laravel 11**, designed
 -   **Task Management**: Full CRUD operations for tasks and subtasks.
 -   **Priority System**: Explicit 1-5 priority scale with visual "heat map" indicators.
 -   **Visual Feedback**: Red-scale styling, custom modals, and empty states.
--   **Drag & Drop**: Reorder tasks intuitively (powered by SortableJS).
 -   **Architecture**: Service-Repository pattern for clean, maintainable code.
+-   **Dockerized**: Fully containerized environment using Laravel Sail.
 
 ## Tech Stack
 
 -   **Backend**: Laravel 11 (PHP 8.2+)
 -   **Database**: MySQL 8.0
 -   **Frontend**: Blade Templates, TailwindCSS v3, Alpine.js
--   **Build Tool**: Vite
 
 ---
 
@@ -27,9 +26,9 @@ A robust, modern task management application built with **Laravel 11**, designed
 You can run this project using **Docker** (recommended) or a **Local Environment**.
 
 ### Option 1: Docker (Recommended)
-This method uses [Laravel Sail](https://laravel.com/docs/sail), a light-weight command-line interface for interacting with Laravel's default Docker development environment.
+This method uses the project's included `Dockerfile` and `compose.yaml`. **No local PHP/Composer/Node required.**
 
-**Prerequisites**: [Docker Desktop](https://www.docker.com/products/docker-desktop) installed and running.
+**Prerequisites**: [Docker Desktop](https://www.docker.com/products/docker-desktop) installed.
 
 1.  **Clone the repository**
     ```bash
@@ -37,29 +36,30 @@ This method uses [Laravel Sail](https://laravel.com/docs/sail), a light-weight c
     cd <repository-directory>
     ```
 
-2.  **Install Composer Dependencies**
-    (This step installs Sail so we can run the rest of the commands)
+2.  **Build the Docker Image**
     ```bash
-    docker run --rm \
-        -u "$(id -u):$(id -g)" \
-        -v "$(pwd):/var/www/html" \
-        -w /var/www/html \
-        laravelsail/php84-composer:latest \
-        composer install --ignore-platform-reqs
+    docker-compose -f compose.yaml build --no-cache
     ```
 
-3.  **Configure Environment**
+3.  **Install PHP Dependencies**
+    Use the built image to run Composer:
+    ```bash
+    docker-compose -f compose.yaml run --rm laravel.test composer install
+    ```
+
+4.  **Configure Environment**
     ```bash
     cp .env.example .env
     ```
-    *The default `.env` is pre-configured for Sail (DB_HOST=mysql).*
+    *The default `.env` is pre-configured for Docker (DB_HOST=mysql).*
 
-4.  **Start the Application**
+5.  **Start the Application**
     ```bash
     ./vendor/bin/sail up -d
     ```
+    *Note: `sail` is a shortcut for `docker-compose` included in the project.*
 
-5.  **Run Setup Commands**
+6.  **Run Setup Commands**
     ```bash
     # Generate App Key
     ./vendor/bin/sail artisan key:generate
@@ -72,7 +72,7 @@ This method uses [Laravel Sail](https://laravel.com/docs/sail), a light-weight c
     ./vendor/bin/sail npm run build
     ```
 
-6.  **Access the App**
+7.  **Access the App**
     Visit [http://localhost](http://localhost).
 
 ---
@@ -130,7 +130,7 @@ If you prefer running PHP and MySQL directly on your machine.
 
 ---
 
-## Code Structure hierarchy
+## Code Structure
 
 -   **`app/Repositories`**: Handles direct database queries and data retrieval logic.
 -   **`app/Services`**: Contains business logic (e.g., reordering tasks, calculating priorities).

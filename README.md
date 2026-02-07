@@ -65,7 +65,7 @@ This method uses the project's included `Dockerfile` and `compose.yaml`. **No lo
     ./vendor/bin/sail artisan key:generate
 
     # Run Migrations & Seed Data (Creates Demo Project)
-    ./vendor/bin/sail artisan migrate:fresh --seed
+    ./vendor/bin/sail artisan migrate:fresh 
 
     # Install Node Dependencies & Build Assets
     ./vendor/bin/sail npm install

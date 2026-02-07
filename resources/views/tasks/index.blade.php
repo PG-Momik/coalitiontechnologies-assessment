@@ -203,54 +203,97 @@
                 </div>
             @else
                 <!-- Dashboard Grid -->
-                <div class="space-y-space-8">
-                    <div>
-                        <h2 class="font-display text-3xl font-bold text-primary tracking-tight">SYSTEM DASHBOARD</h2>
-                        <p class="text-secondary font-body mt-space-1">Global Project Overview</p>
-                    </div>
+                @if($projects->isEmpty())
+                    {{-- Empty State: No Projects --}}
+                    <div class="h-full flex flex-col items-center justify-center min-h-[400px] border-2 border-dashed border-neutral-300 rounded-surface p-space-8 text-center">
+                        <div class="max-w-md mx-auto" x-data="{ open: false }">
+                            <div class="w-20 h-20 bg-neutral-100 rounded-full flex items-center justify-center mx-auto mb-space-6">
+                                <svg class="w-10 h-10 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                                </svg>
+                            </div>
+                            <h2 class="font-display text-2xl font-bold text-primary mb-space-2">Welcome to Chrono</h2>
+                            <p class="text-secondary font-body mb-space-8">To begin managing your tasks, you need to initialize a project protocol.</p>
+                            
+                            <button @click="open = true" class="bg-accent text-accent-contrast px-space-8 py-space-3 rounded-element font-body font-bold shadow-2 hover:shadow-hover hover:-translate-y-0.5 transition-all duration-fast cursor-pointer">
+                                INITIALIZE FIRST PROJECT
+                            </button>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-space-6">
-                        @foreach($projects as $project)
-                            @php
-                                $total = $project->tasks_count;
-                                $completed = $project->completed_tasks_count;
-                                $percentage = $total > 0 ? round(($completed / $total) * 100) : 0;
-                            @endphp
-                            <a href="{{ route('tasks.index', ['project_id' => $project->id]) }}"
-                                class="group block bg-surface rounded-surface border border-neutral-200 p-space-6 shadow-2 hover:shadow-3 hover:-translate-y-1 transition-all duration-normal cursor-pointer relative overflow-hidden">
-                                <div class="flex items-start justify-between mb-space-4">
-                                    <div>
-                                        <h3
-                                            class="font-display text-xl font-bold text-primary group-hover:text-accent transition-colors">
-                                            {{ $project->name }}
-                                        </h3>
-                                        <p class="text-secondary text-xs mt-1 font-mono uppercase tracking-widest">Active
-                                            Protocol</p>
-                                    </div>
-                                    <!-- Circular Badge -->
-                                    <div
-                                        class="flex items-center justify-center w-12 h-12 rounded-full border-2 border-neutral-100 bg-element shadow-sm group-hover:border-accent/30 transition-colors">
-                                        <div class="text-center">
-                                            <span
-                                                class="block text-xs font-bold text-primary leading-none">{{ $completed }}</span>
-                                            <span
-                                                class="block text-[10px] text-secondary leading-none border-t border-neutral-300 mt-0.5 pt-0.5">{{ $total }}</span>
+                            {{-- Duplicate Project Modal for this context --}}
+                            <div x-show="open" x-cloak class="relative z-50 text-left">
+                                <div x-show="open" x-transition.opacity class="fixed inset-0 bg-canvas/80 backdrop-blur-sm"></div>
+                                <div class="fixed inset-0 z-10 overflow-y-auto">
+                                    <div class="flex min-h-full items-center justify-center p-space-4">
+                                        <div x-show="open" x-transition.scale @click.away="open = false" 
+                                            class="relative transform overflow-hidden rounded-surface bg-surface border border-neutral-200 shadow-4 transition-all w-full max-w-md p-space-6">
+                                            <h3 class="font-display text-xl text-primary font-bold mb-space-4">New Project Protocol</h3>
+                                            <form action="{{ route('projects.store') }}" method="POST">
+                                                @csrf
+                                                <div class="mb-space-6">
+                                                    <label class="block text-secondary text-xs uppercase tracking-wider mb-space-2">Project Designation</label>
+                                                    <input type="text" name="name" class="w-full bg-element text-primary border border-neutral-200 rounded-element px-space-4 py-space-3 font-body focus:outline-none focus:ring-2 focus:ring-accent transition-all duration-fast" placeholder="Enter project name..." required>
+                                                </div>
+                                                <div class="flex justify-end gap-space-3">
+                                                    <button type="button" @click="open = false" class="bg-transparent text-secondary hover:text-primary px-space-4 py-space-2 rounded-element font-body text-sm transition-colors duration-fast cursor-pointer">ABORT</button>
+                                                    <button type="submit" class="bg-accent text-accent-contrast px-space-6 py-space-2 rounded-element font-body font-bold text-sm shadow-2 hover:shadow-hover hover:-translate-y-0.5 transition-all duration-fast cursor-pointer">EXECUTE</button>
+                                                </div>
+                                            </form>
                                         </div>
                                     </div>
                                 </div>
-
-                                <div class="w-full bg-neutral-100 rounded-full h-2 mb-space-2 overflow-hidden">
-                                    <div class="bg-accent h-2 rounded-full transition-all duration-1000 ease-out"
-                                        style="width: {{ $percentage }}%"></div>
-                                </div>
-                                <div class="flex justify-between items-center text-xs text-secondary">
-                                    <span>Progress</span>
-                                    <span class="font-bold">{{ $percentage }}%</span>
-                                </div>
-                            </a>
-                        @endforeach
+                            </div>
+                        </div>
                     </div>
-                </div>
+                @else
+                    <div class="space-y-space-8">
+                        <div>
+                            <h2 class="font-display text-3xl font-bold text-primary tracking-tight">SYSTEM DASHBOARD</h2>
+                            <p class="text-secondary font-body mt-space-1">Global Project Overview</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-space-6">
+                            @foreach($projects as $project)
+                                @php
+                                    $total = $project->tasks_count;
+                                    $completed = $project->completed_tasks_count;
+                                    $percentage = $total > 0 ? round(($completed / $total) * 100) : 0;
+                                @endphp
+                                <a href="{{ route('tasks.index', ['project_id' => $project->id]) }}"
+                                    class="group block bg-surface rounded-surface border border-neutral-200 p-space-6 shadow-2 hover:shadow-3 hover:-translate-y-1 transition-all duration-normal cursor-pointer relative overflow-hidden">
+                                    <div class="flex items-start justify-between mb-space-4">
+                                        <div>
+                                            <h3
+                                                class="font-display text-xl font-bold text-primary group-hover:text-accent transition-colors">
+                                                {{ $project->name }}
+                                            </h3>
+                                            <p class="text-secondary text-xs mt-1 font-mono uppercase tracking-widest">Active
+                                                Protocol</p>
+                                        </div>
+                                        <!-- Circular Badge -->
+                                        <div
+                                            class="flex items-center justify-center w-12 h-12 rounded-full border-2 border-neutral-100 bg-element shadow-sm group-hover:border-accent/30 transition-colors">
+                                            <div class="text-center">
+                                                <span
+                                                    class="block text-xs font-bold text-primary leading-none">{{ $completed }}</span>
+                                                <span
+                                                    class="block text-[10px] text-secondary leading-none border-t border-neutral-300 mt-0.5 pt-0.5">{{ $total }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="w-full bg-neutral-100 rounded-full h-2 mb-space-2 overflow-hidden">
+                                        <div class="bg-accent h-2 rounded-full transition-all duration-1000 ease-out"
+                                            style="width: {{ $percentage }}%"></div>
+                                    </div>
+                                    <div class="flex justify-between items-center text-xs text-secondary">
+                                        <span>Progress</span>
+                                        <span class="font-bold">{{ $percentage }}%</span>
+                                    </div>
+                                </a>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             @endif
         </div>
 

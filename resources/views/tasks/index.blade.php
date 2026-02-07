@@ -111,6 +111,29 @@
                                                 <label class="block text-secondary text-xs uppercase tracking-wider mb-space-2">Task Parameters</label>
                                                 <textarea name="name" rows="3" class="w-full bg-element text-primary border border-neutral-200 rounded-element px-space-4 py-space-3 font-body focus:outline-none focus:ring-2 focus:ring-accent transition-all duration-fast" placeholder="Define task objective..." required></textarea>
                                             </div>
+
+                                            <div class="mb-space-6" x-data="{ priority: 3 }">
+                                                <label class="block text-secondary text-xs uppercase tracking-wider mb-space-2">Priority Level</label>
+                                                <div class="grid grid-cols-5 gap-space-2">
+                                                    @foreach([1, 2, 3, 4, 5] as $p)
+                                                        <label class="cursor-pointer group">
+                                                            <input type="radio" name="priority" value="{{ $p }}" x-model="priority" class="peer sr-only">
+                                                            @php
+                                                                $btnClass = match($p) {
+                                                                    1 => 'bg-red-950 text-white/70 border-red-950 group-hover:bg-red-900 peer-checked:bg-red-900 peer-checked:text-white peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-red-900',
+                                                                    2 => 'bg-red-900 text-white/70 border-red-900 group-hover:bg-red-800 peer-checked:bg-red-800 peer-checked:text-white peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-red-800',
+                                                                    3 => 'bg-red-700 text-white/70 border-red-700 group-hover:bg-red-600 peer-checked:bg-red-600 peer-checked:text-white peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-red-600',
+                                                                    4 => 'bg-red-400 text-red-950/70 border-red-400 group-hover:bg-red-300 peer-checked:bg-red-300 peer-checked:text-red-950 peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-red-300',
+                                                                    5 => 'bg-red-200 text-red-900/70 border-red-200 group-hover:bg-red-100 peer-checked:bg-red-100 peer-checked:text-red-900 peer-checked:ring-2 peer-checked:ring-offset-2 peer-checked:ring-red-100',
+                                                                };
+                                                            @endphp
+                                                            <div class="h-8 flex items-center justify-center rounded border text-xs font-bold transition-all {{ $btnClass }}">
+                                                                {{ $p }}
+                                                            </div>
+                                                        </label>
+                                                    @endforeach
+                                                </div>
+                                            </div>
                                             <div class="flex justify-end gap-space-3">
                                                 <button type="button" @click="open = false" class="bg-transparent text-secondary hover:text-primary px-space-4 py-space-2 rounded-element font-body text-sm transition-colors duration-fast cursor-pointer">CANCEL</button>
                                                 <button type="submit" class="bg-accent text-accent-contrast px-space-6 py-space-2 rounded-element font-body font-bold text-sm shadow-2 hover:shadow-hover hover:-translate-y-0.5 transition-all duration-fast cursor-pointer">CONFIRM</button>

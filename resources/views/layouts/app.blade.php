@@ -61,8 +61,8 @@
                             <p class="text-xs text-accent">System Administrator</p>
                         </div>
                         <div
-                            class="h-10 w-10 rounded-full bg-gradient-to-br from-neutral-200 to-neutral-300 border-2 border-surface shadow-md flex items-center justify-center cursor-pointer hover:scale-105 transition-transform">
-                            <span class="font-display font-bold text-neutral-600">AU</span>
+                            class="h-10 w-10 rounded-full bg-accent border-2 border-surface shadow-md flex items-center justify-center cursor-pointer hover:scale-105 transition-transform">
+                            <span class="font-display font-bold text-accent-contrast">AU</span>
                         </div>
                     </div>
                 </div>

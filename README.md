@@ -32,8 +32,8 @@ This method uses the project's included `Dockerfile` and `compose.yaml`. **No lo
 
 1.  **Clone the repository**
     ```bash
-    git clone <repository-url>
-    cd <repository-directory>
+    git clone git@github.com:PG-Momik/coalitiontechnologies-assessment.git
+    cd coalitiontechnologies-assessment
     ```
 
 2.  **Build the Docker Image**
@@ -84,8 +84,8 @@ If you prefer running PHP and MySQL directly on your machine.
 
 1.  **Clone the repository**
     ```bash
-    git clone <repository-url>
-    cd <repository-directory>
+    git clone git@github.com:PG-Momik/coalitiontechnologies-assessment.git
+    cd coalitiontechnologies-assessment
     ```
 
 2.  **Install Backend Dependencies**

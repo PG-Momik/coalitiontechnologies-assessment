@@ -1,64 +1,140 @@
 # Laravel Task Manager
 
-A simple, robust task management application built with Laravel 11.
+A robust, modern task management application built with **Laravel 11**, designed for efficiency and visual clarity.
+
+![Dashboard Preview](public/docs/dashboard-preview.png)
 
 ## Features
 
-- **Project Management**: Create projects to organize tasks.
-- **Task Management**: Create, Edit, Delete tasks within projects.
-- **Drag & Drop Reordering**: tasks can be reordered via drag and drop, automatically updating their priority.
-- **Project Filtering**: Filter tasks by project.
-- **Service-Repository Pattern**: Clean architecture separating business logic and data access.
-- **Dockerized**: Fully containerized environment using Laravel Sail.
+-   **Project Management**: Create and organize tasks within specific projects.
+-   **Task Management**: Full CRUD operations for tasks and subtasks.
+-   **Priority System**: Explicit 1-5 priority scale with visual "heat map" indicators.
+-   **Visual Feedback**: Red-scale styling, custom modals, and empty states.
+-   **Drag & Drop**: Reorder tasks intuitively (powered by SortableJS).
+-   **Architecture**: Service-Repository pattern for clean, maintainable code.
 
 ## Tech Stack
 
-- **Framework**: Laravel 11
-- **Language**: PHP 8.4
-- **Database**: MySQL 8.0
-- **Frontend**: Blade Templates, TailwindCSS, Alpine.js, SortableJS
+-   **Backend**: Laravel 11 (PHP 8.2+)
+-   **Database**: MySQL 8.0
+-   **Frontend**: Blade Templates, TailwindCSS v3, Alpine.js
+-   **Build Tool**: Vite
+
+---
 
 ## Setup & Installation
 
-1. **Clone the repository**
-   ```bash
-   git clone <repository-url>
-   cd <repository-directory>
-   ```
+You can run this project using **Docker** (recommended) or a **Local Environment**.
 
-2. **Configure Environment**
-   ```bash
-   cp .env.example .env
-   ```
-   *Note: Taking advantage of Laravel Sail, the default `.env` settings usually work out of the box.*
+### Option 1: Docker (Recommended)
+This method uses [Laravel Sail](https://laravel.com/docs/sail), a light-weight command-line interface for interacting with Laravel's default Docker development environment.
 
-3. **Start Docker Environment**
-   ```bash
-   ./vendor/bin/sail up -d
-   ```
+**Prerequisites**: [Docker Desktop](https://www.docker.com/products/docker-desktop) installed and running.
 
-4. **Install Dependencies & Migrate**
-   ```bash
-   # Install PHP dependencies
-   ./vendor/bin/sail composer install
+1.  **Clone the repository**
+    ```bash
+    git clone <repository-url>
+    cd <repository-directory>
+    ```
 
-   # Generate Key
-   ./vendor/bin/sail artisan key:generate
+2.  **Install Composer Dependencies**
+    (This step installs Sail so we can run the rest of the commands)
+    ```bash
+    docker run --rm \
+        -u "$(id -u):$(id -g)" \
+        -v "$(pwd):/var/www/html" \
+        -w /var/www/html \
+        laravelsail/php84-composer:latest \
+        composer install --ignore-platform-reqs
+    ```
 
-   # Run Migrations
-   ./vendor/bin/sail artisan migrate
+3.  **Configure Environment**
+    ```bash
+    cp .env.example .env
+    ```
+    *The default `.env` is pre-configured for Sail (DB_HOST=mysql).*
 
-   # Install Node dependencies & Build Assets
-   ./vendor/bin/sail npm install
-   ./vendor/bin/sail npm run build
-   ```
+4.  **Start the Application**
+    ```bash
+    ./vendor/bin/sail up -d
+    ```
 
-5. **Access the Application**
-   Open [http://localhost](http://localhost) in your browser.
+5.  **Run Setup Commands**
+    ```bash
+    # Generate App Key
+    ./vendor/bin/sail artisan key:generate
 
-## Code Structure
+    # Run Migrations & Seed Data (Creates Demo Project)
+    ./vendor/bin/sail artisan migrate:fresh --seed
 
-- **Repositories**: `app/Repositories` (Data access logic)
-- **Services**: `app/Services` (Business logic, e.g., reordering)
-- **Controllers**: `app/Http/Controllers` (HTTP handling)
-- **Views**: `resources/views/tasks` (Frontend UI)
+    # Install Node Dependencies & Build Assets
+    ./vendor/bin/sail npm install
+    ./vendor/bin/sail npm run build
+    ```
+
+6.  **Access the App**
+    Visit [http://localhost](http://localhost).
+
+---
+
+### Option 2: Local Environment (No Docker)
+If you prefer running PHP and MySQL directly on your machine.
+
+**Prerequisites**: PHP 8.2+, MySQL, Composer, Node.js & NPM.
+
+1.  **Clone the repository**
+    ```bash
+    git clone <repository-url>
+    cd <repository-directory>
+    ```
+
+2.  **Install Backend Dependencies**
+    ```bash
+    composer install
+    ```
+
+3.  **Configure Environment**
+    ```bash
+    cp .env.example .env
+    php artisan key:generate
+    ```
+    > **Important**: Update your `.env` file with your local database credentials:
+    ```dotenv
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=your_database_name
+    DB_USERNAME=your_username
+    DB_PASSWORD=your_password
+    ```
+
+4.  **Setup Database**
+    Create a database matching `DB_DATABASE` in your MySQL server, then run:
+    ```bash
+    php artisan migrate:fresh --seed
+    ```
+
+5.  **Install Frontend Dependencies**
+    ```bash
+    npm install
+    npm run build
+    ```
+
+6.  **Start Local Server**
+    ```bash
+    php artisan serve
+    ```
+
+7.  **Access the App**
+    Visit [http://localhost:8000](http://localhost:8000).
+
+---
+
+## Code Structure hierarchy
+
+-   **`app/Repositories`**: Handles direct database queries and data retrieval logic.
+-   **`app/Services`**: Contains business logic (e.g., reordering tasks, calculating priorities).
+-   **`app/Http/Controllers`**: Handles HTTP requests and returns views/JSON.
+-   **`resources/views`**:
+    -   `tasks/index.blade.php`: Main dashboard view.
+    -   `partials/task-item.blade.php`: Reusable component for individual tasks/subtasks.

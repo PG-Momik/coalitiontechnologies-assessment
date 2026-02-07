@@ -52,29 +52,36 @@
                     </svg>
                 </button>
                 <!-- Subtask Modal -->
-                <div x-show="open" x-cloak class="fixed inset-0 z[100] flex items-center justify-center p-4">
-                    <div class="fixed inset-0 bg-canvas/80 backdrop-blur-sm" @click="open = false"></div>
-                    <div
-                        class="relative bg-surface rounded-surface border border-neutral-200 shadow-4 w-full max-w-md p-6 z-10">
-                        <h3 class="font-display text-lg text-primary font-bold mb-4">Add Subtask</h3>
-                        <form action="{{ route('tasks.store') }}" method="POST">
-                            @csrf
-                            <input type="hidden" name="project_id" value="{{ $task->project_id }}">
-                            <input type="hidden" name="parent_id" value="{{ $task->id }}">
-                            <div class="mb-4">
-                                <textarea name="name" rows="2"
-                                    class="w-full bg-element text-primary border border-neutral-200 rounded-element px-4 py-3 font-body focus:ring-2 focus:ring-accent focus:outline-none"
-                                    placeholder="Subtask details..." required></textarea>
-                            </div>
-                            <div class="flex justify-end gap-3">
-                                <button type="button" @click="open = false"
-                                    class="text-secondary hover:text-primary text-sm px-4 py-2">CANCEL</button>
-                                <button type="submit"
-                                    class="bg-accent text-accent-contrast font-bold text-sm px-4 py-2 rounded shadow hover:shadow-lg">ADD</button>
-                            </div>
-                        </form>
+                <template x-teleport="body">
+                    <div x-show="open" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+                        <div x-show="open" x-transition.opacity class="fixed inset-0 bg-neutral-900/90 backdrop-blur-sm"
+                            @click="open = false"></div>
+                        <div x-show="open" x-transition.scale
+                            class="relative bg-surface rounded-surface border border-neutral-700/50 shadow-2xl shadow-black/50 w-full max-w-md p-6 z-10">
+                            <h3 class="font-display text-lg text-primary font-bold mb-4 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-accent"></span>
+                                Add Subtask
+                            </h3>
+                            <form action="{{ route('tasks.store') }}" method="POST">
+                                @csrf
+                                <input type="hidden" name="project_id" value="{{ $task->project_id }}">
+                                <input type="hidden" name="parent_id" value="{{ $task->id }}">
+                                <div class="mb-4">
+                                    <textarea name="name" rows="2"
+                                        class="w-full bg-element text-primary border border-neutral-700/50 rounded-element px-4 py-3 font-body focus:ring-2 focus:ring-accent focus:outline-none placeholder-neutral-500"
+                                        placeholder="Subtask details..." required></textarea>
+                                </div>
+                                <div class="flex justify-end gap-3">
+                                    <button type="button" @click="open = false"
+                                        class="text-secondary hover:text-primary text-sm px-4 py-2 cursor-pointer transition-colors">CANCEL</button>
+                                    <button type="submit"
+                                        class="bg-accent text-accent-contrast font-bold text-sm px-4 py-2 rounded shadow hover:shadow-lg hover:brightness-110 transition-all cursor-pointer">ADD
+                                        SUBTASK</button>
+                                </div>
+                            </form>
+                        </div>
                     </div>
-                </div>
+                </template>
             </div>
 
             <!-- Edit -->
@@ -88,28 +95,35 @@
                         </path>
                     </svg>
                 </button>
-                <div x-show="open" x-cloak class="fixed inset-0 z[100] flex items-center justify-center p-4">
-                    <div class="fixed inset-0 bg-canvas/80 backdrop-blur-sm" @click="open = false"></div>
-                    <div
-                        class="relative bg-surface rounded-surface border border-neutral-200 shadow-4 w-full max-w-md p-6 z-10">
-                        <h3 class="font-display text-lg text-primary font-bold mb-4">Edit Task</h3>
-                        <form action="{{ route('tasks.update', $task) }}" method="POST">
-                            @csrf
-                            @method('PUT')
-                            <div class="mb-4">
-                                <input type="text" name="name" value="{{ $task->name }}"
-                                    class="w-full bg-element text-primary border border-neutral-200 rounded-element px-4 py-3 font-body focus:ring-2 focus:ring-accent focus:outline-none"
-                                    required>
-                            </div>
-                            <div class="flex justify-end gap-3">
-                                <button type="button" @click="open = false"
-                                    class="text-secondary hover:text-primary text-sm px-4 py-2">CANCEL</button>
-                                <button type="submit"
-                                    class="bg-accent text-accent-contrast font-bold text-sm px-4 py-2 rounded shadow hover:shadow-lg">UPDATE</button>
-                            </div>
-                        </form>
+                <template x-teleport="body">
+                    <div x-show="open" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+                        <div x-show="open" x-transition.opacity class="fixed inset-0 bg-neutral-900/90 backdrop-blur-sm"
+                            @click="open = false"></div>
+                        <div x-show="open" x-transition.scale
+                            class="relative bg-surface rounded-surface border border-neutral-700/50 shadow-2xl shadow-black/50 w-full max-w-md p-6 z-10">
+                            <h3 class="font-display text-lg text-primary font-bold mb-4 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-info"></span>
+                                Edit Task
+                            </h3>
+                            <form action="{{ route('tasks.update', $task) }}" method="POST">
+                                @csrf
+                                @method('PUT')
+                                <div class="mb-4">
+                                    <input type="text" name="name" value="{{ $task->name }}"
+                                        class="w-full bg-element text-primary border border-neutral-700/50 rounded-element px-4 py-3 font-body focus:ring-2 focus:ring-accent focus:outline-none placeholder-neutral-500"
+                                        required>
+                                </div>
+                                <div class="flex justify-end gap-3">
+                                    <button type="button" @click="open = false"
+                                        class="text-secondary hover:text-primary text-sm px-4 py-2 cursor-pointer transition-colors">CANCEL</button>
+                                    <button type="submit"
+                                        class="bg-accent text-accent-contrast font-bold text-sm px-4 py-2 rounded shadow hover:shadow-lg hover:brightness-110 transition-all cursor-pointer">UPDATE
+                                        TASK</button>
+                                </div>
+                            </form>
+                        </div>
                     </div>
-                </div>
+                </template>
             </div>
 
             <!-- Delete -->

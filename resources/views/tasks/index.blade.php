@@ -157,10 +157,19 @@
                                 $completed = $project->completed_tasks_count;
                                 $percentage = $total > 0 ? round(($completed / $total) * 100) : 0;
                             @endphp
-                            <a href="{{ route('tasks.index', ['project_id' => $project->id]) }}" class="group block bg-surface rounded-surface border border-neutral-200 p-space-6 shadow-2 hover:shadow-3 hover:-translate-y-1 transition-all duration-normal cursor-pointer">
-                                <div class="flex items-center justify-between mb-space-4">
-                                    <h3 class="font-display text-xl font-bold text-primary group-hover:text-accent transition-colors">{{ $project->name }}</h3>
-                                    <span class="bg-element text-secondary px-space-3 py-space-1 rounded-full text-xs font-bold">{{ $completed }} / {{ $total }} TASKS</span>
+                            <a href="{{ route('tasks.index', ['project_id' => $project->id]) }}" class="group block bg-surface rounded-surface border border-neutral-200 p-space-6 shadow-2 hover:shadow-3 hover:-translate-y-1 transition-all duration-normal cursor-pointer relative overflow-hidden">
+                                <div class="flex items-start justify-between mb-space-4">
+                                    <div>
+                                        <h3 class="font-display text-xl font-bold text-primary group-hover:text-accent transition-colors">{{ $project->name }}</h3>
+                                        <p class="text-secondary text-xs mt-1 font-mono uppercase tracking-widest">Active Protocol</p>
+                                    </div>
+                                    <!-- Circular Badge -->
+                                    <div class="flex items-center justify-center w-12 h-12 rounded-full border-2 border-neutral-100 bg-element shadow-sm group-hover:border-accent/30 transition-colors">
+                                        <div class="text-center">
+                                            <span class="block text-xs font-bold text-primary leading-none">{{ $completed }}</span>
+                                            <span class="block text-[10px] text-secondary leading-none border-t border-neutral-300 mt-0.5 pt-0.5">{{ $total }}</span>
+                                        </div>
+                                    </div>
                                 </div>
                                 
                                 <div class="w-full bg-neutral-100 rounded-full h-2 mb-space-2 overflow-hidden">

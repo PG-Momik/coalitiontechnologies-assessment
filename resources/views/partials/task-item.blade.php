@@ -1,0 +1,141 @@
+@props(['task', 'level' => 0])
+
+<div class="group relative flex flex-col transition-all duration-fast hover:bg-element border-b border-neutral-200/50 last:border-0"
+    style="margin-left: {{ $level * 20 }}px;">
+
+    <div class="flex items-start gap-space-4 p-space-4">
+        <!-- Drag Handle -->
+        <div
+            class="pt-space-1 text-neutral-500 group-hover:text-accent cursor-grab transition-colors opacity-0 group-hover:opacity-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path>
+            </svg>
+        </div>
+
+        <!-- Completion Checkbox -->
+        <form action="{{ route('tasks.toggle-complete', $task) }}" method="POST" class="pt-1">
+            @csrf
+            <button type="submit"
+                class="w-5 h-5 rounded border {{ $task->is_completed ? 'bg-accent border-accent text-accent-contrast' : 'border-neutral-300 bg-surface' }} flex items-center justify-center transition-all cursor-pointer hover:border-accent">
+                @if($task->is_completed)
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                @endif
+            </button>
+        </form>
+
+        <!-- Content -->
+        <div class="flex-1 min-w-0">
+            <p
+                class="font-body text-sm font-medium {{ $task->is_completed ? 'text-neutral-400 line-through' : 'text-primary' }} leading-relaxed transition-colors">
+                {{ $task->name }}
+            </p>
+            <div class="flex items-center gap-space-3 mt-space-1">
+                @if($task->priority)
+                    <span
+                        class="text-[10px] uppercase font-bold text-neutral-500 bg-neutral-100 px-1.5 py-0.5 rounded">P{{ $task->priority }}</span>
+                @endif
+                <span class="text-[10px] text-secondary font-mono">{{ $task->created_at->diffForHumans() }}</span>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-space-1 opacity-0 group-hover:opacity-100 transition-opacity duration-fast">
+            <!-- Add Subtask -->
+            <div x-data="{ open: false }">
+                <button @click="open = true"
+                    class="p-1.5 text-neutral-400 hover:text-accent hover:bg-neutral-100 rounded-md transition-colors cursor-pointer"
+                    title="Add Subtask">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </button>
+                <!-- Subtask Modal -->
+                <div x-show="open" x-cloak class="fixed inset-0 z[100] flex items-center justify-center p-4">
+                    <div class="fixed inset-0 bg-canvas/80 backdrop-blur-sm" @click="open = false"></div>
+                    <div
+                        class="relative bg-surface rounded-surface border border-neutral-200 shadow-4 w-full max-w-md p-6 z-10">
+                        <h3 class="font-display text-lg text-primary font-bold mb-4">Add Subtask</h3>
+                        <form action="{{ route('tasks.store') }}" method="POST">
+                            @csrf
+                            <input type="hidden" name="project_id" value="{{ $task->project_id }}">
+                            <input type="hidden" name="parent_id" value="{{ $task->id }}">
+                            <div class="mb-4">
+                                <textarea name="name" rows="2"
+                                    class="w-full bg-element text-primary border border-neutral-200 rounded-element px-4 py-3 font-body focus:ring-2 focus:ring-accent focus:outline-none"
+                                    placeholder="Subtask details..." required></textarea>
+                            </div>
+                            <div class="flex justify-end gap-3">
+                                <button type="button" @click="open = false"
+                                    class="text-secondary hover:text-primary text-sm px-4 py-2">CANCEL</button>
+                                <button type="submit"
+                                    class="bg-accent text-accent-contrast font-bold text-sm px-4 py-2 rounded shadow hover:shadow-lg">ADD</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Edit -->
+            <div x-data="{ open: false }">
+                <button @click="open = true"
+                    class="p-1.5 text-neutral-400 hover:text-info hover:bg-neutral-100 rounded-md transition-colors cursor-pointer"
+                    title="Edit">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z">
+                        </path>
+                    </svg>
+                </button>
+                <div x-show="open" x-cloak class="fixed inset-0 z[100] flex items-center justify-center p-4">
+                    <div class="fixed inset-0 bg-canvas/80 backdrop-blur-sm" @click="open = false"></div>
+                    <div
+                        class="relative bg-surface rounded-surface border border-neutral-200 shadow-4 w-full max-w-md p-6 z-10">
+                        <h3 class="font-display text-lg text-primary font-bold mb-4">Edit Task</h3>
+                        <form action="{{ route('tasks.update', $task) }}" method="POST">
+                            @csrf
+                            @method('PUT')
+                            <div class="mb-4">
+                                <input type="text" name="name" value="{{ $task->name }}"
+                                    class="w-full bg-element text-primary border border-neutral-200 rounded-element px-4 py-3 font-body focus:ring-2 focus:ring-accent focus:outline-none"
+                                    required>
+                            </div>
+                            <div class="flex justify-end gap-3">
+                                <button type="button" @click="open = false"
+                                    class="text-secondary hover:text-primary text-sm px-4 py-2">CANCEL</button>
+                                <button type="submit"
+                                    class="bg-accent text-accent-contrast font-bold text-sm px-4 py-2 rounded shadow hover:shadow-lg">UPDATE</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delete -->
+            <form action="{{ route('tasks.destroy', $task) }}" method="POST"
+                onsubmit="return confirm('Permanently delete this task and all subtasks?');">
+                @csrf
+                @method('DELETE')
+                <button type="submit"
+                    class="p-1.5 text-neutral-400 hover:text-error hover:bg-neutral-100 rounded-md transition-colors cursor-pointer"
+                    title="Delete">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+                        </path>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Recursive Children -->
+    @if($task->children->isNotEmpty())
+        <div class="flex flex-col border-l border-neutral-200/50" style="margin-left: {{ 20 }}px;">
+            @foreach($task->children as $child)
+                @include('partials.task-item', ['task' => $child, 'level' => $level + 1])
+            @endforeach
+        </div>
+    @endif
+</div>

@@ -12,10 +12,8 @@ class ProjectController extends Controller
 {
     public function __construct(
         protected ProjectRepositoryInterface $projectRepository
-    ) {}
-
-    // Maybe we don't need index if it's just for the dropdown in Task view.
-    // But let's allow creating projects.
+    ) {
+    }
 
     public function store(Request $request): RedirectResponse
     {

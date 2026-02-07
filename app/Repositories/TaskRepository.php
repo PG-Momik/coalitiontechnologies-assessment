@@ -13,13 +13,19 @@ class TaskRepository implements TaskRepositoryInterface
     public function getByProject(int $projectId): Collection
     {
         return Task::where('project_id', $projectId)
+            ->whereNull('parent_id') // Only top-level tasks
+            ->with([
+                'children' => function ($query) {
+                    $query->orderBy('priority', 'asc');
+                }
+            ])
             ->orderBy('priority', 'asc') // Priority #1 is top, so ascending
             ->get();
     }
 
-    public function find(int $id): ?Task
+    public function find(int $taskId): ?Task
     {
-        return Task::find($id);
+        return Task::with('children')->find($taskId);
     }
 
     public function create(array $data): Task

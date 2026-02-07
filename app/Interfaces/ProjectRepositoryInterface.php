@@ -11,5 +11,7 @@ interface ProjectRepositoryInterface
 {
     public function getAll(): Collection;
 
+    public function find(int $id): ?Project;
+
     public function create(array $data): Project;
 }

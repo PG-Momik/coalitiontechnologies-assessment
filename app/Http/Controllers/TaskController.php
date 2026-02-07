@@ -6,6 +6,7 @@ namespace App\Http\Controllers;
 
 use App\Interfaces\ProjectRepositoryInterface;
 use App\Interfaces\TaskRepositoryInterface;
+use App\Models\Project;
 use App\Models\Task;
 use App\Services\TaskService;
 use Illuminate\Http\JsonResponse;
@@ -19,17 +20,28 @@ class TaskController extends Controller
         protected TaskRepositoryInterface $taskRepository,
         protected ProjectRepositoryInterface $projectRepository,
         protected TaskService $taskService
-    ) {}
+    ) {
+    }
 
-    public function index(Request $request): View
+    public function index(Request $request): View|RedirectResponse
     {
-        $projects = $this->projectRepository->getAll();
-        $tasks = collect([]);
-        $selectedProject = null;
+        // Eager load tasks count and completed tasks count for dashboard
+        $projects = Project::withCount([
+            'tasks',
+            'tasks as completed_tasks_count' => function ($query) {
+                $query->where('is_completed', true);
+            }
+        ])->get();
 
-        if ($request->has('project_id') && $request->project_id) {
-            $tasks = $this->taskRepository->getByProject((int) $request->project_id);
-            $selectedProject = $projects->find($request->project_id);
+        $selectedProject = null;
+        $tasks = collect();
+
+        if ($request->has('project_id') && $request->project_id != "") {
+            $projectId = (int) $request->project_id;
+            $selectedProject = $this->projectRepository->find($projectId);
+            if ($selectedProject) {
+                $tasks = $this->taskRepository->getByProject($projectId);
+            }
         }
 
         return view('tasks.index', compact('projects', 'tasks', 'selectedProject'));
@@ -40,6 +52,7 @@ class TaskController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'project_id' => 'required|exists:projects,id',
+            'parent_id' => 'nullable|exists:tasks,id', // Added parent_id validation
         ]);
 
         // Default priority could be handled here or inside repository/service
@@ -60,6 +73,12 @@ class TaskController extends Controller
         $this->taskRepository->update($task, $validated);
 
         return redirect()->back()->with('success', 'Task updated successfully.');
+    }
+
+    public function toggleComplete(Task $task): RedirectResponse
+    {
+        $this->taskRepository->update($task, ['is_completed' => !$task->is_completed]);
+        return redirect()->back()->with('success', 'Task status updated.');
     }
 
     public function destroy(Task $task): RedirectResponse

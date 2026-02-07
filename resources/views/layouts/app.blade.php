@@ -37,14 +37,17 @@
                             <a href="{{ route('tasks.index') }}" class="flex items-center gap-space-3">
                                 <div
                                     class="w-10 h-10 bg-accent rounded-element flex items-center justify-center text-accent-contrast font-display font-bold text-xl shadow-2">
-                                    C</div>
-                                <span class="text-xl font-display font-bold text-primary tracking-wider">CHRONO</span>
+                                    T</div>
+                                <span class="text-xl font-display font-bold text-primary tracking-wider">TASK
+                                    MANAGEMENT</span>
                             </a>
                         </div>
                     </div>
                     <div class="flex items-center gap-space-4">
-                        <!-- Placeholder User Avatar -->
-                        <div class="h-10 w-10 rounded-full bg-element border border-neutral-200 shadow-1"></div>
+                        <!-- User Avatar -->
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=eb474c&color=fff"
+                            alt="User Avatar"
+                            class="h-10 w-10 rounded-full border border-neutral-200 shadow-1 cursor-pointer hover:shadow-2 transition-shadow">
                     </div>
                 </div>
             </div>

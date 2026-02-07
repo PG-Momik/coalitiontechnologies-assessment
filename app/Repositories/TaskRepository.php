@@ -1,0 +1,42 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Repositories;
+
+use App\Interfaces\TaskRepositoryInterface;
+use App\Models\Task;
+use Illuminate\Database\Eloquent\Collection;
+
+class TaskRepository implements TaskRepositoryInterface
+{
+    public function getByProject(int $projectId): Collection
+    {
+        return Task::where('project_id', $projectId)
+            ->orderBy('priority', 'asc') // Priority #1 is top, so ascending
+            ->get();
+    }
+
+    public function find(int $id): ?Task
+    {
+        return Task::find($id);
+    }
+
+    public function create(array $data): Task
+    {
+        // Default priority to end of list if not provided?
+        // Logic might be better in Service or Observer.
+        // For now, simple create.
+        return Task::create($data);
+    }
+
+    public function update(Task $task, array $data): bool
+    {
+        return $task->update($data);
+    }
+
+    public function delete(Task $task): bool
+    {
+        return $task->delete();
+    }
+}

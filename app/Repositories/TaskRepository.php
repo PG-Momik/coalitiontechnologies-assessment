@@ -16,8 +16,15 @@ class TaskRepository implements TaskRepositoryInterface
             ->whereNull('parent_id') // Only top-level tasks
             ->with([
                 'children' => function ($query) {
-                    $query->orderBy('priority', 'asc');
-                }
+                    $query->orderBy('priority', 'asc'); },
+                'children.children' => function ($query) {
+                    $query->orderBy('priority', 'asc'); },
+                'children.children.children' => function ($query) {
+                    $query->orderBy('priority', 'asc'); },
+                'children.children.children.children' => function ($query) {
+                    $query->orderBy('priority', 'asc'); },
+                'children.children.children.children.children' => function ($query) {
+                    $query->orderBy('priority', 'asc'); },
             ])
             ->orderBy('priority', 'asc') // Priority #1 is top, so ascending
             ->get();

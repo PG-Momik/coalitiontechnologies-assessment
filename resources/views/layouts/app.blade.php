@@ -34,20 +34,36 @@
                 <div class="flex justify-between h-16">
                     <div class="flex">
                         <div class="shrink-0 flex items-center">
-                            <a href="{{ route('tasks.index') }}" class="flex items-center gap-space-3">
+                            <!-- Brand -->
+                            <a href="{{ route('tasks.index') }}" class="flex items-center gap-space-3 group">
                                 <div
-                                    class="w-10 h-10 bg-accent rounded-element flex items-center justify-center text-accent-contrast font-display font-bold text-xl shadow-2">
-                                    T</div>
-                                <span class="text-xl font-display font-bold text-primary tracking-wider">TASK
-                                    MANAGEMENT</span>
+                                    class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center shadow-lg group-hover:shadow-accent/50 transition-all duration-normal">
+                                    <svg class="w-6 h-6 text-accent-contrast" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10">
+                                        </path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h1 class="font-display font-bold text-xl text-primary tracking-tight leading-none">
+                                        TASK MANAGEMENT</h1>
+                                    <p class="text-[10px] font-mono text-secondary tracking-widest uppercase mt-0.5">
+                                        System v2.0</p>
+                                </div>
                             </a>
                         </div>
                     </div>
+                    <!-- User Profile -->
                     <div class="flex items-center gap-space-4">
-                        <!-- User Avatar -->
-                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=eb474c&color=fff"
-                            alt="User Avatar"
-                            class="h-10 w-10 rounded-full border border-neutral-200 shadow-1 cursor-pointer hover:shadow-2 transition-shadow">
+                        <div class="text-right hidden sm:block">
+                            <p class="text-sm font-bold text-primary">Admin User</p>
+                            <p class="text-xs text-accent">System Administrator</p>
+                        </div>
+                        <div
+                            class="h-10 w-10 rounded-full bg-gradient-to-br from-neutral-200 to-neutral-300 border-2 border-surface shadow-md flex items-center justify-center cursor-pointer hover:scale-105 transition-transform">
+                            <span class="font-display font-bold text-neutral-600">AU</span>
+                        </div>
                     </div>
                 </div>
             </div>
